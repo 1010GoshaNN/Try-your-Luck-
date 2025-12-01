@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <title>Игральный кубик</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin-top: 100px;
+      font-size: 50px;
+      color: #333;
+    }
+    #number {
+      padding: 20px;
+      border: 2px solid #000;
+      display: inline-block;
+      width: 100px;
+      user-select: none;
+    }
+    button {
+      margin-top: 30px;
+      font-size: 20px;
+      padding: 10px 20px;
+      cursor: pointer;
+    }
+ body {
+    margin: 0; display: flex; justify-content: center; align-items: center; height: 100vh;
+    background:  linear-gradient(135deg, #FFD700 0%, #FFC200 25%, #FFA500 50%, #FFC200 75%, #FFD700 100%);;
+  }
+  .scene {
+    width: 150px; height: 150px;
+    perspective: 500px
+  }
+  .cube {
+    width: 150px; height: 150px;
+    position: relative;
+    transform-style: preserve-3d;
+    animation: rotate 5s linear infinite;
+  }
+  .face {
+    position: absolute;
+    width: 150px; height: 150px;
+    background: #fff;
+    border: 2px solid #000;
+    font-size: 90px;
+    font-weight: bold;
+    color: #000;
+    text-align: center;
+    line-height: 150px;
+    user-select: none;
+  }
+  .face1 { transform: rotateY(0deg) translateZ(75px); }
+  .face2 { transform: rotateY(90deg) translateZ(75px); }
+  .face3 { transform: rotateY(180deg) translateZ(75px); }
+  .face4 { transform: rotateY(-90deg) translateZ(75px); }
+  .face5 { transform: rotateX(90deg) translateZ(75px); }
+  .face6 { transform: rotateX(-90deg) translateZ(75px); }
+
+  @keyframes rotate {
+    from { transform: rotateX(0deg) rotateY(0deg); }
+    to { transform: rotateX(360deg) rotateY(360deg); }
+  }
+  </style>
+</head>
+<body>
+
+  <div id="number">?</div><br />
+  <button onclick="showRandomNumber()">Показать число</button>
+
+  <script>
+    function showRandomNumber() {
+      let Num = Math.floor(Math.random() * 6) + 1;
+      document.getElementById('number').textContent = Num;
+    }
+  </script>
+
+<div class="scene">
+    <div class="cube">
+      <div class="face face1">1</div>
+      <div class="face face2">2</div>
+      <div class="face face3">3</div>
+      <div class="face face4">4</div>
+      <div class="face face5">5</div>
+      <div class="face face6">6</div>
+    </div>
+  </div>
+
+</body>
+</html>
